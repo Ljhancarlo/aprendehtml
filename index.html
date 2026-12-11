@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Academy · Aprende HTML5 Jugando y Practicando</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-badge">&lt;/&gt;</div>
+          <div>
+            <h1>HTML5 Academy</h1>
+            <p>Teoría práctica · Laboratorio en vivo · Diccionario · Juegos</p>
+          </div>
+        </div>
+        <div class="xp-box">
+          <span class="xp-pill" id="xp-display">⭐ 0 XP</span>
+          <span class="streak-pill" id="streak-display">🔥 Racha: 0</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Secciones de aprendizaje HTML">
+        <button class="nav-btn active" data-tab="teoria">📖 Teoría Práctica</button>
+        <button class="nav-btn" data-tab="laboratorio">💻 Laboratorio y Retos</button>
+        <button class="nav-btn" data-tab="diccionario">📚 Diccionario HTML</button>
+        <button class="nav-btn" data-tab="juegos">🎮 Juegos Interactivos</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- ==================== TAB 1: TEORÍA PRÁCTICA ==================== -->
+      <section id="tab-teoria" class="tab-panel active">
+        <div class="section-head">
+          <div>
+            <h2>Ruta de Aprendizaje HTML5</h2>
+            <p>Aprende desde cero cómo se construye cualquier página web, con ejemplos listos para probar.</p>
+          </div>
+          <div class="filter-pills" id="lesson-level-filters">
+            <button class="pill active" data-level="TODOS">Todos</button>
+            <button class="pill" data-level="Básico">Básico</button>
+            <button class="pill" data-level="Intermedio">Intermedio</button>
+            <button class="pill" data-level="Avanzado">Avanzado</button>
+          </div>
+        </div>
+        <div class="lessons-grid" id="lessons-container"></div>
+      </section>
+
+      <!-- ==================== TAB 2: LABORATORIO Y RETOS ==================== -->
+      <section id="tab-laboratorio" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Laboratorio HTML en Vivo</h2>
+            <p>Escribe código HTML a la izquierda, mira el resultado al instante a la derecha y supera los 8 retos.</p>
+          </div>
+          <span class="progress-badge" id="challenge-progress">Retos completados: 0 / 8</span>
+        </div>
+
+        <div class="challenges-bar" id="challenges-list"></div>
+
+        <div class="challenge-banner" id="active-challenge-box">
+          <div>
+            <strong id="challenge-title">Modo Libre</strong>
+            <p id="challenge-desc">Escribe cualquier etiqueta HTML para ver cómo se renderiza en tiempo real.</p>
+          </div>
+          <div class="challenge-actions">
+            <button class="btn btn-outline" id="btn-hint" type="button">💡 Pista</button>
+            <button class="btn btn-primary" id="btn-verify" type="button">✔ Verificar Reto</button>
+          </div>
+        </div>
+        <div id="challenge-feedback" class="feedback-box hidden"></div>
+
+        <div class="lab-split">
+          <div class="editor-card">
+            <div class="editor-head">
+              <span>index.html (Editable)</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm btn-outline" id="btn-reset-code" type="button">Reiniciar</button>
+                <button class="btn btn-sm btn-outline" id="btn-copy-code" type="button">Copiar</button>
+              </div>
+            </div>
+            <textarea id="html-editor" spellcheck="false"></textarea>
+          </div>
+          <div class="preview-card">
+            <div class="editor-head">
+              <span>Vista Previa en Vivo</span>
+              <span class="live-dot">● EN VIVO</span>
+            </div>
+            <iframe id="html-preview" title="Vista previa HTML" sandbox="allow-same-origin"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: DICCIONARIO BUSCADOR ==================== -->
+      <section id="tab-diccionario" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Diccionario Buscador de HTML5</h2>
+            <p>Busca cualquier etiqueta, atributo o palabra en español (ej. <code>imagen</code>, <code>&lt;a&gt;</code>, <code>botón</code>, <code>tabla</code>, <code>href</code>) y descubre qué es y para qué sirve.</p>
+          </div>
+          <span class="progress-badge" id="dict-count">0 resultados</span>
+        </div>
+
+        <div class="search-panel">
+          <input
+            type="search"
+            id="dict-search"
+            placeholder="🔍 Buscar etiqueta o función... ej: img, formulario, enlace, video, tabla, alt, titulo"
+            autocomplete="off"
+          />
+          <div class="filter-pills" id="dict-category-filters"></div>
+        </div>
+
+        <div class="dict-grid" id="dict-results"></div>
+      </section>
+
+      <!-- ==================== TAB 4: JUEGOS INTERACTIVOS ==================== -->
+      <section id="tab-juegos" class="tab-panel">
+        <div class="section-head">
+          <div>
+            <h2>Zona de Juegos HTML</h2>
+            <p>Refuerza tu memoria jugando: responde preguntas, completa etiquetas y empareja conceptos.</p>
+          </div>
+          <div class="filter-pills" id="game-selector">
+            <button class="pill active" data-game="quiz">⚡ Quiz Relámpago</button>
+            <button class="pill" data-game="fill">🧩 Completa la Etiqueta</button>
+            <button class="pill" data-game="match">🃏 Empareja Etiqueta y Función</button>
+          </div>
+        </div>
+
+        <!-- Juego 1: Quiz -->
+        <div id="game-quiz" class="game-card">
+          <div class="game-top">
+            <span id="quiz-counter">Pregunta 1</span>
+            <span id="quiz-score">Aciertos: 0</span>
+          </div>
+          <h3 id="quiz-question">Cargando...</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div id="quiz-feedback" class="feedback-box hidden"></div>
+          <div class="game-footer">
+            <button class="btn btn-primary" id="btn-next-quiz" type="button">Siguiente Pregunta →</button>
+          </div>
+        </div>
+
+        <!-- Juego 2: Completa la etiqueta -->
+        <div id="game-fill" class="game-card hidden">
+          <div class="game-top">
+            <span id="fill-counter">Desafío 1</span>
+            <span id="fill-score">Superados: 0</span>
+          </div>
+          <p id="fill-prompt" class="fill-prompt"></p>
+          <pre class="code-box fill-code" id="fill-code"></pre>
+          <div class="fill-input-row">
+            <input type="text" id="fill-answer" placeholder="Escribe la etiqueta o atributo faltante..." autocomplete="off" />
+            <button class="btn btn-primary" id="btn-check-fill" type="button">Comprobar</button>
+            <button class="btn btn-outline" id="btn-next-fill" type="button">Siguiente →</button>
+          </div>
+          <div id="fill-feedback" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Juego 3: Emparejar -->
+        <div id="game-match" class="game-card hidden">
+          <div class="game-top">
+            <span>Haz clic en una <strong>etiqueta HTML</strong> y luego en <strong>para qué sirve</strong></span>
+            <span id="match-status">Pares: 0 / 6</span>
+          </div>
+          <div class="match-columns">
+            <div class="match-col" id="match-left"></div>
+            <div class="match-col" id="match-right"></div>
+          </div>
+          <div id="match-feedback" class="feedback-box hidden"></div>
+          <div class="game-footer">
+            <button class="btn btn-primary" id="btn-reset-match" type="button">🔄 Nueva Ronda Aleatoria</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      HTML5 Academy · Funciona 100% offline en tu navegador · Progreso guardado localmente
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
